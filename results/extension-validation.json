@@ -1,0 +1,315 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/runs.json": "e8cbc3400703f4e0a89af35757ee923defc16cb8eee40e542cf0d7cf15335f37",
+  "results/extension/analysis.json": "f359f4358b8e89b73234e3d8d946addc5f90f58a6d8274f425127b46c5d96a1c",
+  "results/extension/progress.jsonl": "c496acb1e5ce12bf58f4f2ba2d9eac33352685a7d0e137879aa5f2d369653328",
+  "results/extension-run.json": "1485798897e65aef6e7a2bfad4bede3f3f90238d6873c2ef5b63db8af90bb861",
+  "results/extension-run.runner.json": "75b750b16ec02f99f81c90dbd53c7f5c290ab4d820948a163f68cc491a8f89fa",
+  "results/freeze.json": "b5a2b7eea2b7039e1ca84e5500df93062f371686abb6b0f5cb3484db1f788192",
+  "LOCAL_STATUS.json": "32d38202c94bb3c2ca91709f903be5c8737e8406d8975832fcffffbc86fa7d42",
+  "PROTOCOL.md": "574513bff5539fd7c8421dc620fe4809f3653f456957f31b283a8563f9fc26d8"
+ },
+ "receipts_checked": 36,
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed files (PROTOCOL.md, code, lockfiles) match results/freeze.json",
+   "ok": true,
+   "detail": "10 of 10 match"
+  },
+  {
+   "name": "validator constants appear in PROTOCOL.md",
+   "ok": true,
+   "detail": "missing: []"
+  },
+  {
+   "name": "runner record sha256 equals runner_record_sha256 in extension-run.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "own t critical values agree with printed tables (df 12: 2.179, df 4: 2.776)",
+   "ok": true,
+   "detail": "df 12 2.178812830, df 4 2.776445105"
+  },
+  {
+   "name": "re-serialized records reproduce runs.json byte for byte (so corrupted copies are hashed the same way)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "runs.json sha256 equals runs_sha256 in both run records",
+   "ok": true,
+   "detail": "e8cbc3400703f4e0a89af35757ee923defc16cb8eee40e542cf0d7cf15335f37"
+  },
+  {
+   "name": "membership: 36 runs, side 5 seeds 100 to 112 and side 7 seeds 100 to 104, both arms",
+   "ok": true,
+   "detail": "36 records, 36 distinct"
+  },
+  {
+   "name": "order: side 5 then side 7, seeds ascending, control before treatment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run names match n, seed and arm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "arm settings: control depth 4 with growth; treatment depth null (unbounded, --depth 0) with no global check",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "each record equals its receipt stdout; receipt command, exit code and simulator hash agree",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-run invariants: completed runs fill all n^3 goal cells and stay connected; avg parallel actuations = actuations / time steps; counts are non-negative integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_side: complete and incomplete pairs match analysis.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary_side: paired time-step mean, SD and 95 percent interval match analysis.json",
+   "ok": true,
+   "detail": "recomputed mean 0.0, interval -2.034531345266471 to 2.034531345266471"
+  },
+  {
+   "name": "primary_side: discordant pairs match analysis.json",
+   "ok": true,
+   "detail": "12 of 13"
+  },
+  {
+   "name": "primary_side: mechanism check (safe refusals and parallel-gain interval) matches analysis.json",
+   "ok": true,
+   "detail": "ok=False, gain -0.5994894722604225 to 0.9460945885204299"
+  },
+  {
+   "name": "primary_side: verdict from the PROTOCOL.md order matches analysis.json",
+   "ok": true,
+   "detail": "inconclusive: interval wider than the precision floor"
+  },
+  {
+   "name": "primary_side: paper ordering (parallel below surface) matches analysis.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary_side: complete and incomplete pairs match analysis.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary_side: paired time-step mean, SD and 95 percent interval match analysis.json",
+   "ok": true,
+   "detail": "recomputed mean -0.2, interval -10.489939661630672 to 10.089939661630673"
+  },
+  {
+   "name": "secondary_side: discordant pairs match analysis.json",
+   "ok": true,
+   "detail": "5 of 5"
+  },
+  {
+   "name": "secondary_side: mechanism check (safe refusals and parallel-gain interval) matches analysis.json",
+   "ok": true,
+   "detail": "ok=False, gain -3.5223502533733155 to 4.612615456832418"
+  },
+  {
+   "name": "secondary_side: verdict from the PROTOCOL.md order matches analysis.json",
+   "ok": true,
+   "detail": "inconclusive: below the discordant-pair floor"
+  },
+  {
+   "name": "secondary_side: paper ordering (parallel below surface) matches analysis.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "36 receipts and 36 calls exited 0 (extension-run.json receipts 36, failed_runs empty)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "72 progress events, start and done per run in run order, none failed",
+   "ok": true,
+   "detail": "72 events"
+  },
+  {
+   "name": "13 of 13 side 5 pairs and 5 of 5 side 7 pairs complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "status file primary interval and half-width match to 3 decimals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "safe depth refusals 133 to 194 in 13 of 13 side 5 control runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "side 5 arm means: 49.08 steps both arms; parallel 17.34 control, 17.51 treatment; treatment refused_depth 123.1",
+   "ok": true,
+   "detail": "{\"control\": {\"time_steps\": 49.07692307692308, \"avg_parallel_actuations\": 17.33836439674313, \"refused_depth\": 273.84615384615387}, \"treatment\": {\"time_steps\": 49.07692307692308, \"avg_parallel_actuations\": 17.51166695487314, \"refused_depth\": 123.07692307692308}}"
+  },
+  {
+   "name": "treatment arm logs 0 safe depth refusals (global check off) in 13 of 13 side 5 runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "side 7: mean -0.2, interval -10.49 to 10.09, 5 discordant pairs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "paper ordering held in 36 of 36 runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run record verdicts equal the recomputed verdicts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sensitivity: the exact t critical value instead of the 3-decimal table gives the same side 5 verdict",
+   "ok": true,
+   "detail": "exact t: interval -2.034357 to 2.034357; table t 2.179: half-width 2.034531"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two records",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256 equals runs_sha256 in both run records",
+    "order: side 5 then side 7, seeds ascending, control before treatment"
+   ]
+  },
+  {
+   "name": "reorder: move the side 7 block before side 5",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256 equals runs_sha256 in both run records",
+    "order: side 5 then side 7, seeds ascending, control before treatment"
+   ]
+  },
+  {
+   "name": "score change: seed 105 treatment time steps plus 1",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256 equals runs_sha256 in both run records",
+    "each record equals its receipt stdout; receipt command, exit code and simulator hash agree",
+    "per-run invariants: completed runs fill all n^3 goal cells and stay connected; avg parallel actuations = actuations / time steps; counts are non-negative integers",
+    "primary_side: paired time-step mean, SD and 95 percent interval match analysis.json",
+    "primary_side: discordant pairs match analysis.json"
+   ]
+  },
+  {
+   "name": "score change: seed 108 control average parallel actuations times 1.01",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256 equals runs_sha256 in both run records",
+    "each record equals its receipt stdout; receipt command, exit code and simulator hash agree",
+    "per-run invariants: completed runs fill all n^3 goal cells and stay connected; avg parallel actuations = actuations / time steps; counts are non-negative integers",
+    "primary_side: mechanism check (safe refusals and parallel-gain interval) matches analysis.json"
+   ]
+  },
+  {
+   "name": "membership change: drop the seed 112 pair",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256 equals runs_sha256 in both run records",
+    "membership: 36 runs, side 5 seeds 100 to 112 and side 7 seeds 100 to 104, both arms",
+    "order: side 5 then side 7, seeds ascending, control before treatment",
+    "primary_side: complete and incomplete pairs match analysis.json",
+    "primary_side: paired time-step mean, SD and 95 percent interval match analysis.json",
+    "primary_side: discordant pairs match analysis.json",
+    "primary_side: mechanism check (safe refusals and parallel-gain interval) matches analysis.json"
+   ]
+  },
+  {
+   "name": "membership change: relabel seed 112 as seed 113",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256 equals runs_sha256 in both run records",
+    "membership: 36 runs, side 5 seeds 100 to 112 and side 7 seeds 100 to 104, both arms",
+    "order: side 5 then side 7, seeds ascending, control before treatment",
+    "each record equals its receipt stdout; receipt command, exit code and simulator hash agree",
+    "primary_side: complete and incomplete pairs match analysis.json",
+    "primary_side: paired time-step mean, SD and 95 percent interval match analysis.json",
+    "primary_side: discordant pairs match analysis.json",
+    "primary_side: mechanism check (safe refusals and parallel-gain interval) matches analysis.json"
+   ]
+  },
+  {
+   "name": "label flip: swap arm labels of the seed 100 pair",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256 equals runs_sha256 in both run records",
+    "order: side 5 then side 7, seeds ascending, control before treatment",
+    "arm settings: control depth 4 with growth; treatment depth null (unbounded, --depth 0) with no global check",
+    "each record equals its receipt stdout; receipt command, exit code and simulator hash agree",
+    "primary_side: mechanism check (safe refusals and parallel-gain interval) matches analysis.json"
+   ]
+  },
+  {
+   "name": "file bytes: one digit changed in runs.json",
+   "rejected": true,
+   "failed_checks": [
+    "runs.json sha256"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.0,
+  "primary_endpoint_definition": "mean paired difference in time steps, side 5, control (depth 4) minus treatment (depth 0)",
+  "primary_sd": 3.366501646120693,
+  "primary_ci95": [
+   -2.034531345266471,
+   2.034531345266471
+  ],
+  "primary_half_width": 2.034531345266471,
+  "primary_ci95_exact_t": [
+   -2.034356584408769,
+   2.034356584408769
+  ],
+  "t_critical_df12_table": 2.179,
+  "t_critical_df12_exact": 2.1788128296672262,
+  "complete_pairs": "13 of 13",
+  "discordant_pairs": "12 of 13",
+  "mechanism_ok": false,
+  "parallel_gain_ci95": [
+   -0.5994894722604225,
+   0.9460945885204299
+  ],
+  "verdict": "inconclusive: interval wider than the precision floor",
+  "secondary_side7": {
+   "mean": -0.2,
+   "ci95": [
+    -10.489939661630672,
+    10.089939661630673
+   ],
+   "discordant_pairs": "5 of 5",
+   "verdict": "inconclusive: below the discordant-pair floor"
+  }
+ },
+ "not_checked": [
+  "re-simulation (covered by results/rerun.json)",
+  "wall seconds",
+  "average surface modules against the paper (rule unknown, see BASELINE_FIDELITY.md)"
+ ]
+}

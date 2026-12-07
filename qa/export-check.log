@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/scalable-locomotion-side5-seed100.json"
+exit 0
+export check PASS (side 5, seed 100)
+

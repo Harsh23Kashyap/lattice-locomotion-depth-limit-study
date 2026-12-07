@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["scalable-locomotion-prefs"],
+  "steps": [
+    {"name": "pick seed 108 at side 5", "actions": [{"click": "[data-seed='108']"}], "expect": [{"text": ["#case-title", "Cube side 5, seed 108"]}, {"text": ["#case-diff", "took 4 more time steps"]}]},
+    {"name": "switch to cube side 7", "actions": [{"select": ["#side-select", "7"]}], "expect": [{"text": ["#case-title", "Cube side 7, seed 100"]}, {"count": ["#seed-list button", 5]}, {"text": ["#case-diff", "took 12 fewer time steps"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}

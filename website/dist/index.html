@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does the depth limit slow a cube robot down? A retest of scalable locomotion</title>
+  <meta name="description" content="A reimplementation of Fitch and Butler's ICRA 2007 lattice locomotion planner, and a paired test of its depth-limited connecting-cycle check against an exact one.">
+  <script type="module" crossorigin src="/lattice-locomotion-depth-limit-study/assets/main-C0uGJ51K.js"></script>
+  <link rel="stylesheet" crossorigin href="/lattice-locomotion-depth-limit-study/assets/main-BOQJ8-tu.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="brand"><span class="brand-mark" aria-hidden="true"></span>Scalable locomotion, retested</p>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#paper">The paper</a></li>
+        <li><a href="#reproduction">Reproduction</a></li>
+        <li><a href="#extension">Extension</a></li>
+        <li><a href="#cases">Inspect a pair</a></li>
+        <li><a href="#more">Methods and evidence</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p><strong>The saved results could not be loaded.</strong> The page reads one file, data.json, built from the validated run records. Check the connection, then try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="question">
+        <div class="hero-text">
+          <p class="kicker">Fitch and Butler, ICRA 2007, reimplemented and retested</p>
+          <h1 id="question">Does the depth limit in the connecting-cycle test slow a cube robot down?</h1>
+          <p class="lede">In the paper a module moves only if a search finds a connecting cycle around it within a depth limit, a test the authors call conservative. We timed that test against an exact search with no depth limit, seed by seed, on the same robot.</p>
+          <dl class="pair-list facts">
+            <dt>Finding, cube side 5</dt>
+            <dd>13 of 13 seed pairs completed. Mean paired difference, depth-limited minus unbounded: 0.0 time steps (SD 3.37), 95 percent interval -2.03 to 2.03.</dd>
+            <dt>Verdict</dt>
+            <dd>Inconclusive, not a tie. The half-width of 2.03 steps is wider than the 1.25-step precision floor set before the runs.</dd>
+            <dt>Control</dt>
+            <dd>Both arms averaged 49.08 time steps. Parallel actuations per step: 17.34 with the depth limit, 17.51 without.</dd>
+            <dt>Saved example</dt>
+            <dd id="hero-example"></dd>
+          </dl>
+          <p class="actions"><a class="button primary" href="#cases">Inspect a seed pair</a></p>
+        </div>
+        <figure class="chart-card" aria-labelledby="chart-title">
+          <figcaption>
+            <span id="chart-title" class="chart-title">Paired differences, cube side 5, seeds 100 to 112</span>
+            <span class="chart-note">One cube is one time step. Above the ground line the depth-limited control was slower, below it faster. Grey band: 95 percent interval of the mean. Dashed lines: the widest interval the protocol accepts.</span>
+          </figcaption>
+          <div id="chart" class="chart"></div>
+          <div class="chart-controls">
+            <button id="play" type="button">Play seeds</button>
+            <button id="pause" type="button">Pause</button>
+            <span class="playstate">Playback <span id="playstate">paused</span></span>
+          </div>
+          <details class="chart-data">
+            <summary>Chart data</summary>
+            <div class="scroll-region" role="region" aria-label="Chart data table" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">Seed</th><th scope="col">Control steps</th><th scope="col">Unbounded steps</th><th scope="col">Difference</th></tr></thead>
+                <tbody id="chart-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </figure>
+      </section>
+
+      <section id="paper" class="band" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: Fitch and Butler, ICRA 2007</h2>
+        <div class="two-col">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Large lattice robots need a way to travel that does not slow down badly as modules are added. The paper lets every module plan its own moves and lets many modules move in the same time step, then measures how the time to cross flat ground grows with the size of the robot.</p>
+          </div>
+          <div>
+            <h3>Method in plain terms</h3>
+            <p>Modules are SlidingCubes: each one slides along a neighbour or rolls over a neighbour's edge. Each module keeps values for its moves, computed by value iteration toward a goal region n - 1 cells ahead, and takes its best move. Before it moves it looks for a connecting cycle, a path through the other modules that joins its neighbours, so the robot stays in one piece. The search stops at a depth limit, so it can refuse a move that was in fact safe.</p>
+          </div>
+        </div>
+        <p class="claim" data-claim="C1"></p>
+      </section>
+
+      <section id="reproduction" class="band" aria-labelledby="repro-h">
+        <h2 id="repro-h">The paper's Table I against our rebuild, cube sides 5 and 10</h2>
+        <p class="claim" data-claim="C10"></p>
+        <div class="scroll-region" role="region" aria-label="Table I against our runs" tabindex="0">
+          <table class="repro">
+            <thead><tr><th scope="col">Measure</th><th scope="col">Paper, Table I</th><th scope="col">Ours</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Side 5, total actuations</th><td>1012</td><td>868.4 (mean of seeds 1 to 5)</td></tr>
+              <tr><th scope="row">Side 5, time steps</th><td>53</td><td>49.0</td></tr>
+              <tr><th scope="row">Side 5, parallel actuations per step</th><td>18.2</td><td>17.73</td></tr>
+              <tr><th scope="row">Side 10, total actuations</th><td>23327</td><td>18435 (seed 1 only)</td></tr>
+              <tr><th scope="row">Side 10, time steps</th><td>243</td><td>187</td></tr>
+              <tr><th scope="row">Side 10, parallel actuations per step</th><td>96.0</td><td>98.58</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="claim" data-claim="C12"></p>
+      </section>
+
+      <section id="extension" class="band" aria-labelledby="ext-h">
+        <h2 id="ext-h">Extension: the depth-limited test against an exact test</h2>
+        <p>One thing changes between the arms. The control keeps the paper's depth limit, doubled after each refusal; the treatment searches with no depth limit. Seeds, cube and goal are the same in both arms of a pair.</p>
+        <h3>Cube side 5, seeds 100 to 112 (primary)</h3>
+        <ul class="claims">
+          <li class="claim" data-claim="C2"></li>
+          <li class="claim" data-claim="C3"></li>
+          <li class="claim" data-claim="C5"></li>
+          <li class="claim" data-claim="C6"></li>
+          <li class="claim" data-claim="C7"></li>
+        </ul>
+        <h3>Cube side 7, seeds 100 to 104 (descriptive only)</h3>
+        <ul class="claims">
+          <li class="claim" data-claim="C8"></li>
+        </ul>
+        <h3>Both cube sides, 36 runs</h3>
+        <ul class="claims">
+          <li class="claim" data-claim="C9"></li>
+        </ul>
+      </section>
+
+      <section id="cases" class="band app-band" aria-labelledby="cases-h">
+        <h2 id="cases-h">Inspect a seed pair</h2>
+        <p>Pick a cube side and a seed to read both run records side by side, then export the pair. The values come from the saved run records that the separate validator checked. The export carries the data hash and claim ids, and the bundled checker accepts it only if every value matches the saved records.</p>
+        <div class="inspector">
+          <div class="picker">
+            <label for="side-select">Cube side</label>
+            <select id="side-select">
+              <option value="5">Side 5, 13 pairs (primary)</option>
+              <option value="7">Side 7, 5 pairs (descriptive only)</option>
+            </select>
+            <p id="seed-label" class="picker-label">Seed</p>
+            <div id="seed-list" class="seed-list" role="group" aria-labelledby="seed-label"></div>
+          </div>
+          <div class="case" aria-live="polite">
+            <h3 id="case-title"></h3>
+            <p id="case-diff" class="case-diff"></p>
+            <div class="stack-grid case-cards">
+              <div class="card">
+                <h4>Control: depth limit</h4>
+                <dl id="case-control" class="mono-values"></dl>
+              </div>
+              <div class="card">
+                <h4>Treatment: no depth limit</h4>
+                <dl id="case-treatment" class="mono-values"></dl>
+              </div>
+            </div>
+            <p class="export-row">
+              <button id="export" class="primary" type="button">Export this pair</button>
+              <span id="export-status" class="muted" role="status"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="more" class="band" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits and evidence</h2>
+        <details id="about-app">
+          <summary>What the inspector does</summary>
+          <p>It reads data.json, which a build script writes from the run records only after checking that the validation passed and that the records are unchanged since. It shows the saved values for both arms of one seed pair and their difference in time steps. It does not run the simulator, and the export is a copy of saved values with their provenance, not a new result.</p>
+        </details>
+        <details id="about-repro">
+          <summary>What was reproduced</summary>
+          <p>Sections III and IV of the paper: the per-module value function on the lattice, the connecting-cycle test and parallel actuation, rebuilt in Python from the paper text. The comparison above covers total actuations, time steps and parallel actuations per step from Table I.</p>
+          <p class="claim" data-claim="C11"></p>
+        </details>
+        <details id="about-ext">
+          <summary>What was extended and measured</summary>
+          <p>The primary measure is the mean paired difference in time steps at cube side 5, with a 95 percent paired t interval. The protocol calls a result a tie only when the interval is narrow enough, which it was not here.</p>
+          <p class="claim" data-claim="C4"></p>
+        </details>
+        <details id="methods">
+          <summary>Methods and limits</summary>
+          <p class="claim" data-claim="C16"></p>
+          <p>Our time step is one synchronous round, and value iteration runs centrally over the whole grid; the paper's updates are distributed and asynchronous, which could put refused moves on the critical path more or less often. The two arms share only the first round's random order and then diverge. The side 10 baseline rests on one seed, and side 10 was not run in the extension. Wall time is recorded and never compared with the paper's CPU times.</p>
+          <p class="claim" data-claim="C17"></p>
+        </details>
+        <details id="evidence">
+          <summary>Evidence and checks</summary>
+          <p class="claim" data-claim="C13"></p>
+          <p class="claim" data-claim="C14"></p>
+          <p class="claim" data-claim="C15"></p>
+          <p>Every statement on this page carries its claim id and evidence label. The labels used are actual local execution, locally frozen, separately implemented local validation, clean rerun and unrun.</p>
+        </details>
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Fitch and Butler, "Scalable Locomotion for Large Self-Reconfiguring Robots", ICRA 2007. Read from the <a href="https://www.cs.rit.edu/~zjb/pubs/icra07.pdf">author-hosted copy</a> (<a href="https://doi.org/10.1109/ROBOT.2007.363654">DOI</a>), IEEE copyright, cited and not redistributed.</li>
+            <li>No code or data was released with the paper; the simulator here is a fresh reimplementation.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Scalable Locomotion for Large Self-Reconfiguring Robots" (Fitch and Butler, ICRA 2007); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/lattice-locomotion-depth-limit-study">Source and supplied research evidence</a></p></body>
+</html>

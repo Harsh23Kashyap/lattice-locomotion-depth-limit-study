@@ -1,0 +1,52 @@
+{
+ "label": "authored diagnostic",
+ "slice": "development: cube side 5, seeds 1 to 5, both arms",
+ "inputs": {
+  "results/baseline/runs.json": "ce5330a600863e3467eae2c778b79a781eec41949b9ce62defac7e36244b39d8",
+  "results/dev-power/runs.json": "660f486166061de7f79ef9d847209d25d4f994dfa4894ebde270d7530f4585b8"
+ },
+ "paired_step_differences_bounded_minus_unbounded": [
+  -1,
+  1,
+  1,
+  2,
+  -1
+ ],
+ "mean": 0.4,
+ "sd": 1.342,
+ "paired_parallel_gain_unbounded_minus_bounded": {
+  "mean": 0.151,
+  "sd": 0.762
+ },
+ "control_safe_depth_refusals_per_run": [
+  171,
+  166,
+  137,
+  116,
+  171
+ ],
+ "control_depth_refusals_per_run": [
+  290,
+  278,
+  262,
+  224,
+  290
+ ],
+ "planning_sd": 2.0,
+ "planning_sd_rule": "1.5 times the development SD, rounded up",
+ "equivalence_margin_steps": 2.5,
+ "precision_floor_half_width": 1.25,
+ "half_width_at_n": {
+  "12": 1.271,
+  "13": 1.209
+ },
+ "chosen_n": 13,
+ "minimum_detectable_effect_steps_80pct_power": 1.69,
+ "ordering_shown_on_slice": {
+  "parallel_below_surface": true,
+  "side10_over_side5_steps": 3.82,
+  "module_ratio": 8
+ },
+ "design_changed": false,
+ "reason": "the planned cohort resolves a 2.5-step margin: expected half-width 1.21 steps at 13 seeds"
+}

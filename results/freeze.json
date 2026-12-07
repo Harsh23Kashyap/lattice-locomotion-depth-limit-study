@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T09:13:16+0530",
+ "files": {
+  "PROTOCOL.md": "574513bff5539fd7c8421dc620fe4809f3653f456957f31b283a8563f9fc26d8",
+  "environment/pyproject.toml": "022ff32a843a98e92af1184420b4514b2b2fe1cd8f412dc44412f120cd5a7f8e",
+  "environment/uv.lock": "71021a41eecb6738b285d3dc5fb5d0a9ee2e7bcacf0f8ee339ab902c2eed5003",
+  "scripts/analyze_extension.py": "d9f63cc320ac0cf58e9df7c973ea9a1a7b3db77215d4ca0dc873e7f1b470a917",
+  "scripts/common.py": "a788212f5c68e1e2abdd01a1f1008aaac2d47537f130491cbefa02a2db2b0423",
+  "scripts/run_extension.py": "df66b37d7f5602363626d1d614c38accbb951cead9a10cf335ae4b25541884da",
+  "src/srloco/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/srloco/sim.py": "f362344e7387167604c0dbc75fd63abb8e0488f8e839d6d17dfe706b83c67333",
+  "tests/test_runners.py": "01b7e0a1e8dbeb8884c8b86edeb5cd14d3e26cbd727ab6cf34a706cc33390faa",
+  "tests/test_sim.py": "45ee0b588768c7523e75317484bf06e06dba4e64492c421f2eda8a4188fb9095"
+ }
+}

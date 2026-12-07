@@ -1,0 +1,56 @@
+{
+  "paper": {
+    "title": "Scalable Locomotion for Large Self-Reconfiguring Robots",
+    "version": "ICRA 2007 author copy, DOI 10.1109/ROBOT.2007.363654",
+    "url": "https://www.cs.rit.edu/~zjb/pubs/icra07.pdf",
+    "pdf_sha256": "37c8d6ee94db2bd769448f5ec3f0d44dcac206bfd5cd1732b99aff9d3eb1dd43"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "I Introduction",
+    "I.A Related Work",
+    "II Algorithm Formulation",
+    "III Parallel Path Planning",
+    "III.A MDP Formulation",
+    "III.B MDP Implementation",
+    "IV Parallel Actuation",
+    "V Experiments",
+    "V.A Rough terrain",
+    "VI Analysis",
+    "VII Discussion",
+    "References"
+  ],
+  "pages_total": 6,
+  "pages_read": 6,
+  "pages_skimmed": 0,
+  "figures_total": 10,
+  "figures_inspected": [
+    "Table I (page 5, inspected as an image)",
+    "Table II (page 5, inspected as an image)",
+    "Fig. 5 (page 4, inspected as an image)",
+    "Fig. 6 (page 4, inspected as an image)"
+  ],
+  "figures_note": "10 items: 8 figures and 2 tables. Figs. 1, 2, 3, 4, 7 and 8 were read from their captions in the text extraction only; they are qualitative illustrations, not the reproduced result.",
+  "code": {
+    "repo": "",
+    "commit": "",
+    "license": "no code released; SRSim simulator cited to a 2004 PhD thesis, not public in the paper or on the author page",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "Table I and Table II, column 'CPU time per motion'", "reason": "wall-clock timing on a 2007 workstation; not comparable on this laptop and excluded by the package rules"},
+    {"path": "Table I, row 8000 (20^3)", "reason": "616493 actuations; estimated to exceed the 15-minute run budget in pure Python"},
+    {"path": "Table II, all rows (15625 to 421875 modules)", "reason": "robot sizes beyond the laptop run budget"},
+    {"path": "Section V.A rough terrain (Figs. 7 and 8)", "reason": "qualitative only; no numbers reported"}
+  ],
+  "open_questions": [
+    "How a serial-simulation time step is counted: which modules move in the same step and in what order locks are granted.",
+    "Initial depth limit and growth rule of the iterative deepening connecting-cycle search.",
+    "Numeric collision penalty and the exact height term in the goal-region reward (stated only as a small negative value from 0 toward -1).",
+    "Placement of the goal bounding box for the flat-ground runs: the text says the robot moves the length of n - 1 modules, but not whether the box keeps the n x n x n size.",
+    "Whether DP updates run to convergence between moves or a fixed number of sweeps per step.",
+    "SlidingCube convex-transition preconditions, deferred to reference [2].",
+    "How 'average surface modules' was counted (modules with at least one free face, or another rule)."
+  ]
+}

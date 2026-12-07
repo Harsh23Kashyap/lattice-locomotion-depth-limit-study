@@ -1,0 +1,12 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "failed_runs": [],
+ "failure_kept": false,
+ "outputs": [
+  "results/extension/runs.json",
+  "results/extension/analysis.json",
+  "results/extension/progress.jsonl"
+ ],
+ "runs_sha256": "e8cbc3400703f4e0a89af35757ee923defc16cb8eee40e542cf0d7cf15335f37"
+}

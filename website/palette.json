@@ -1,0 +1,160 @@
+{
+ "pairs": [
+  {
+   "name": "light text primary on page",
+   "fg": "#1a1d21",
+   "bg": "#f3f4f5",
+   "kind": "text"
+  },
+  {
+   "name": "light text primary on surface",
+   "fg": "#1a1d21",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light text secondary on page",
+   "fg": "#454c55",
+   "bg": "#f3f4f5",
+   "kind": "text"
+  },
+  {
+   "name": "light text secondary on surface",
+   "fg": "#454c55",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light text muted on page",
+   "fg": "#59616b",
+   "bg": "#f3f4f5",
+   "kind": "text"
+  },
+  {
+   "name": "light text muted on surface",
+   "fg": "#59616b",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent ink on page",
+   "fg": "#8a5200",
+   "bg": "#f3f4f5",
+   "kind": "text"
+  },
+  {
+   "name": "light accent ink on surface",
+   "fg": "#8a5200",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light button text on amber",
+   "fg": "#1a1d21",
+   "bg": "#f59f00",
+   "kind": "text"
+  },
+  {
+   "name": "light amber cube outline on surface",
+   "fg": "#8a5200",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light neutral cube on surface",
+   "fg": "#6b737c",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light hairline control border on surface",
+   "fg": "#7d858e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on page",
+   "fg": "#1a1d21",
+   "bg": "#f3f4f5",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text primary on page",
+   "fg": "#eceef0",
+   "bg": "#121416",
+   "kind": "text"
+  },
+  {
+   "name": "dark text primary on surface",
+   "fg": "#eceef0",
+   "bg": "#1b1e21",
+   "kind": "text"
+  },
+  {
+   "name": "dark text secondary on page",
+   "fg": "#b9bfc6",
+   "bg": "#121416",
+   "kind": "text"
+  },
+  {
+   "name": "dark text secondary on surface",
+   "fg": "#b9bfc6",
+   "bg": "#1b1e21",
+   "kind": "text"
+  },
+  {
+   "name": "dark text muted on page",
+   "fg": "#9aa2ab",
+   "bg": "#121416",
+   "kind": "text"
+  },
+  {
+   "name": "dark text muted on surface",
+   "fg": "#9aa2ab",
+   "bg": "#1b1e21",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent ink on page",
+   "fg": "#f7b544",
+   "bg": "#121416",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent ink on surface",
+   "fg": "#f7b544",
+   "bg": "#1b1e21",
+   "kind": "text"
+  },
+  {
+   "name": "dark button text on amber",
+   "fg": "#1a1d21",
+   "bg": "#f59f00",
+   "kind": "text"
+  },
+  {
+   "name": "dark amber cube on surface",
+   "fg": "#f59f00",
+   "bg": "#1b1e21",
+   "kind": "ui"
+  },
+  {
+   "name": "dark neutral cube on surface",
+   "fg": "#8c949d",
+   "bg": "#1b1e21",
+   "kind": "ui"
+  },
+  {
+   "name": "dark control border on surface",
+   "fg": "#7d858e",
+   "bg": "#1b1e21",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on page",
+   "fg": "#eceef0",
+   "bg": "#121416",
+   "kind": "ui"
+  }
+ ]
+}

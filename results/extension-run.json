@@ -1,0 +1,25 @@
+{
+ "ran": true,
+ "command": "PYTHONPATH=../../toolkit python3 -B -m prt heavy -- python3 scripts/run_extension.py",
+ "cwd": "package folder",
+ "started": "2026-12-02T09:16:35+0530",
+ "first_call_started": "2026-12-02T09:18:30+0530",
+ "finished": "2026-12-02T09:21:32+0530",
+ "start_note": "started is when the command was issued; it waited for a shared prt heavy slot until the first simulator call",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/runs.json",
+  "results/extension/analysis.json",
+  "results/extension/progress.jsonl"
+ ],
+ "receipts": 36,
+ "receipts_dir": "results/extension/receipts",
+ "console_log": "results/extension-console.log",
+ "failed_runs": [],
+ "failure_kept": false,
+ "runs_sha256": "e8cbc3400703f4e0a89af35757ee923defc16cb8eee40e542cf0d7cf15335f37",
+ "primary_verdict": "inconclusive: interval wider than the precision floor",
+ "secondary_verdict": "inconclusive: below the discordant-pair floor",
+ "runner_record": "results/extension-run.runner.json",
+ "runner_record_sha256": "75b750b16ec02f99f81c90dbd53c7f5c290ab4d820948a163f68cc491a8f89fa"
+}

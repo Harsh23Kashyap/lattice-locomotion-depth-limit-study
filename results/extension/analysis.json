@@ -1,0 +1,128 @@
+{
+ "primary_side": {
+  "side": 5,
+  "seeds_planned": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112
+  ],
+  "complete_pairs": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112
+  ],
+  "incomplete": [],
+  "primary": {
+   "endpoint": "time steps, bounded minus unbounded, mean paired difference",
+   "n": 13,
+   "mean": 0.0,
+   "sd": 3.366501646120693,
+   "lo": -2.034531345266471,
+   "hi": 2.034531345266471,
+   "half_width": 2.034531345266471,
+   "margin": 2.5,
+   "precision_floor": 1.25,
+   "discordant_pairs": 12,
+   "discordant_floor": 6
+  },
+  "mechanism": {
+   "control_safe_depth_refusals": [
+    149,
+    174,
+    149,
+    183,
+    147,
+    140,
+    181,
+    163,
+    194,
+    165,
+    157,
+    153,
+    133
+   ],
+   "parallel_gain": {
+    "n": 13,
+    "mean": 0.17330255813000378,
+    "sd": 1.2787247778075297,
+    "lo": -0.5994894722604225,
+    "hi": 0.9460945885204299,
+    "half_width": 0.7727920303904262
+   },
+   "ok": false
+  },
+  "verdict": "inconclusive: interval wider than the precision floor",
+  "ordering_parallel_below_surface": true
+ },
+ "secondary_side": {
+  "side": 7,
+  "seeds_planned": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ],
+  "complete_pairs": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ],
+  "incomplete": [],
+  "primary": {
+   "endpoint": "time steps, bounded minus unbounded, mean paired difference",
+   "n": 5,
+   "mean": -0.2,
+   "sd": 8.28854631404084,
+   "lo": -10.489939661630672,
+   "hi": 10.089939661630673,
+   "half_width": 10.289939661630672,
+   "margin": 2.5,
+   "precision_floor": 1.25,
+   "discordant_pairs": 5,
+   "discordant_floor": 6
+  },
+  "mechanism": {
+   "control_safe_depth_refusals": [
+    1033,
+    1024,
+    1004,
+    964,
+    1038
+   ],
+   "parallel_gain": {
+    "n": 5,
+    "mean": 0.5451326017295515,
+    "sd": 3.276357406817341,
+    "lo": -3.5223502533733155,
+    "hi": 4.612615456832418,
+    "half_width": 4.067482855102867
+   },
+   "ok": false
+  },
+  "verdict": "inconclusive: below the discordant-pair floor",
+  "ordering_parallel_below_surface": true
+ }
+}
